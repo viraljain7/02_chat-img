@@ -5,11 +5,11 @@ const authRoute=express.Router()
 
 
 // Routes
-authRoute.get('/signup', signup);
+authRoute.post('/signup', signup);
   // login
-authRoute.get('/login', login);
+authRoute.post('/login', login);
   // logout
-authRoute.get('/logout',logout);
+authRoute.post('/logout',logout);
 
 
 
