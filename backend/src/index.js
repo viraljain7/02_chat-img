@@ -1,7 +1,8 @@
 import express from "express";
 import authRoute from "./routes/auth.route.js";
-
-
+import connectDB from "./lib/db.js";
+import dotenv from "dotenv"
+dotenv.config()
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 
 app.use("/api/auth",authRoute)
 
-app.listen(PORT,()=>{
+app.listen(PORT,async()=>{
+    await connectDB();
     console.log(`Server is running on http://localhost:${PORT}`);
 })
