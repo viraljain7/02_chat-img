@@ -1,5 +1,6 @@
 import express from "express";
-import { login, logout, signup } from "../controllers/auth.controller.js";
+import { login, logout, signup ,updateProfile,checkAuth} from "../controllers/auth.controller.js";
+import protectRoute from "../middleware/auth.middleware.js";
 
 const authRoute=express.Router()
 
@@ -10,6 +11,13 @@ authRoute.post('/signup', signup);
 authRoute.post('/login', login);
   // logout
 authRoute.post('/logout',logout);
+
+//update profile
+authRoute.put('/update-profile',protectRoute,updateProfile);
+
+authRoute.get('/check',protectRoute,checkAuth);
+
+
 
 
 

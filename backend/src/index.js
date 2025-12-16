@@ -2,12 +2,15 @@ import express from "express";
 import authRoute from "./routes/auth.route.js";
 import connectDB from "./lib/db.js";
 import dotenv from "dotenv"
+import cookieParse from "cookie-parser"
+
 dotenv.config()
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
+app.use(cookieParse());
 app.use(express.urlencoded({ extended: true }));
 
 

@@ -5,8 +5,7 @@ const generateTokenAndSetCookie = (userId, res) => {
     throw new Error("JWT_SECRET is not defined");
   }
 
-  const token = jwt.sign(
-    { sub: userId },
+  const token = jwt.sign(    { sub: userId },
     process.env.JWT_SECRET,
     {
       expiresIn:  "7d",
