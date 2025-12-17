@@ -1,3 +1,4 @@
+import cloudinary from "../lib/cloudinary.js";
 import generateTokenAndSetCookie from "../lib/utils.js";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
@@ -70,16 +71,12 @@ const login = async (req, res) => {
 
     const user = await User.findOne({ email });
     if (!user) {
-      return res.status(400).json({
-        message: "Invalid Crenditans",
-      });
+          return res.status(400).json({ message: "Invalid credentials" });
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
-      return res.status(400).json({
-        message: "Invalid Crenditans",
-      });
+          return res.status(400).json({ message: "Invalid credentials" });
     }
 
     //  Generate token AFTER successful save
@@ -134,7 +131,7 @@ const updateProfile = async (req, res) => {
         profilePic: uploadRes.secure_url,
       },
       { new: true },
-    );
+    ).select("-password");
 
     return res.status(200).json(updatedUser);
   } catch (error) {
